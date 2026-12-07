@@ -27,6 +27,15 @@ sed "s|@LAUNCHER@|$PKG|g" desktop/$PKG.desktop > "$D/usr/share/applications/$PKG
 sed "s|@LAUNCHER@|/usr/bin/$PKG|g" nemo/$PKG.nemo_action > "$D/usr/share/nemo/actions/$PKG.nemo_action"
 cp packaging/debian/zz-$PKG.gschema.override "$D/usr/share/glib-2.0/schemas/"
 
+# Other file managers: right-click entries
+tools/render-integrations.sh "/usr/bin/$PKG" "$BUILD/fm"
+mkdir -p "$D/usr/share/kio/servicemenus" "$D/usr/share/file-manager/actions" \
+         "$D/usr/share/nautilus-python/extensions" "$D/usr/share/caja-python/extensions"
+cp "$BUILD/fm/dolphin.desktop" "$D/usr/share/kio/servicemenus/$PKG.desktop"
+cp "$BUILD/fm/file-manager-action.desktop" "$D/usr/share/file-manager/actions/$PKG.desktop"
+cp "$BUILD/fm/nautilus.py" "$D/usr/share/nautilus-python/extensions/linux_speed_rename.py"
+cp "$BUILD/fm/caja.py" "$D/usr/share/caja-python/extensions/linux_speed_rename.py"
+
 # Documentation
 cp packaging/debian/copyright "$D/usr/share/doc/$PKG/copyright"
 cp README.md "$D/usr/share/doc/$PKG/README.md"
@@ -45,6 +54,7 @@ gzip -9n "$D/usr/share/doc/$PKG/changelog"
 find "$D" -type d -exec chmod 755 {} +
 find "$D" -type f -exec chmod 644 {} +
 chmod 755 "$D/usr/bin/$PKG"
+chmod 755 "$D/usr/share/kio/servicemenus/$PKG.desktop"
 
 SIZE="$(du -sk --exclude=DEBIAN "$D" | cut -f1)"
 sed -e "s|@VERSION@|$VERSION|" -e "s|@SIZE@|$SIZE|" packaging/debian/control > "$D/DEBIAN/control"

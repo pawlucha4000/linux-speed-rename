@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Action
+Name=Linux Speed Rename …
+Tooltip=Rename the selected files with building blocks like [N], [C] and [YMD]
+Tooltip[de]=Markierte Dateien mit Bausteinen wie [N], [C] und [YMD] umbenennen
+Icon=edit-find-replace
+Profiles=files;
+
+[X-Action-Profile files]
+Name=Linux Speed Rename …
+MimeTypes=all/all;
+SelectionCount=>0
+Exec=@LAUNCHER@ %F

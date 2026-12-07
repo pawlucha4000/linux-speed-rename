@@ -1,7 +1,7 @@
 # Linux Speed Rename
 
 A clear, intuitive tool for renaming a handful or a great many files that blends seamlessly into the Linux desktop.
-Designed as a user-friendly integration for the Linux file manager **Nemo** (Linux Mint / Cinnamon) – inspired by the multi-rename tool of Total Commander. Tested with Nemo so far. The program can also be started from other file managers via “Open with”, but the F2 key and the context-menu entry are Nemo-specific.
+Designed as a user-friendly integration for the Linux file manager **Nemo** (Linux Mint / Cinnamon) – inspired by the multi-rename tool of Total Commander. Other file managers – Nautilus, Dolphin, Thunar, Caja, PCManFM-Qt – get a right-click entry (see [Other file managers](#other-file-managers)).
 
 Version 1.0.0 of 2026-11-21 · Programming: Paul Bittner · Licence: GNU GPL v3 or later
 
@@ -96,7 +96,7 @@ Tip: watch the **preview** while typing – it shows the result at once. Save a 
 Download `linux-speed-rename_<version>_all.deb` from the [Releases page](https://github.com/pawlucha4000/linux-speed-rename/releases) and install it – by double-clicking it, or in a terminal:
 
 ```sh
-sudo apt install ./linux-speed-rename_1.0.0_all.deb
+sudo apt install ./linux-speed-rename_1.1.0_all.deb
 ```
 
 The package installs the tool for all users and **integrates it into Nemo automatically**: F2 with several files selected opens Linux Speed Rename, and the right-click menu gets the entry “Linux Speed Rename …”. If the right-click entry does not show up straight away, restart Nemo once: `nemo -q`.
@@ -150,6 +150,35 @@ For the right-click entry, copy `nemo/linux-speed-rename.nemo_action` to `~/.loc
 ```sh
 python3 -m linux_speed_rename FILE …
 ```
+
+## Other file managers
+
+Nemo gets the deepest integration (F2 and right-click). The other common file managers get a **right-click entry “Linux Speed Rename …”** – the `.deb` and `install.sh` set this up automatically:
+
+| File manager (desktop) | How the entry is added | Note |
+|---|---|---|
+| Nemo (Cinnamon, Linux Mint) | Nemo action + F2 setting | tested |
+| Dolphin (KDE) | KDE service menu | |
+| Nautilus / “Files” (GNOME, Ubuntu) | Python extension | needs `python3-nautilus` |
+| Caja (MATE) | Python extension | needs `python3-caja` |
+| PCManFM-Qt (LXQt) | file-manager action | |
+| Thunar (Xfce) | Thunar custom action | `install.sh` adds it; with the `.deb` run `linux-speed-rename --add-thunar-action` once |
+
+Only Nemo lets another program take over **F2**; Nautilus and Thunar have their own rename dialog on F2. In every file manager the tool is also available via “Open with”.
+
+Restart the file manager once after installing (e.g. `nautilus -q`, `thunar -q`, `caja -q`; close all Dolphin windows).
+
+**Status:** only Nemo has been tested on a real desktop so far. Feedback for the others is very welcome – please open an issue.
+
+### Testing other file managers
+
+The cleanest way is a virtual machine with a live system, so your own desktop stays untouched:
+
+1. Install “GNOME Boxes” (or VirtualBox) and download the ISO of **Ubuntu** (Nautilus), **Kubuntu** (Dolphin), **Xubuntu** (Thunar), **Ubuntu MATE** (Caja) or **Lubuntu** (PCManFM-Qt).
+2. Start it with “Try” (no installation), copy the `.deb` into the VM and install it with `sudo apt install ./linux-speed-rename_*.deb` (for Nautilus/Caja also `python3-nautilus` / `python3-caja`).
+3. Select several files – include names with spaces and umlauts – right-click → “Linux Speed Rename …”, and check that all files arrive in the window.
+
+Light file managers such as Thunar or Caja can also be installed next to Nemo for a quick test (`sudo apt install thunar`).
 
 ## Languages
 

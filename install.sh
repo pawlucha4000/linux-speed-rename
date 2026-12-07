@@ -51,5 +51,20 @@ if gsettings list-keys org.nemo.preferences 2>/dev/null | grep -qx bulk-rename-t
     echo "Nemo: F2 with several files selected now opens Linux Speed Rename."
 fi
 
+# Other file managers: right-click entries (harmless where the file manager is not installed)
+TMP="$(mktemp -d)"
+"$SRC/tools/render-integrations.sh" "$LAUNCHER" "$TMP"
+mkdir -p "$DATA/kio/servicemenus" "$DATA/file-manager/actions" \
+         "$DATA/nautilus-python/extensions" "$DATA/caja-python/extensions"
+install -m 755 "$TMP/dolphin.desktop" "$DATA/kio/servicemenus/linux-speed-rename.desktop"            # Dolphin (KDE)
+install -m 644 "$TMP/file-manager-action.desktop" "$DATA/file-manager/actions/linux-speed-rename.desktop"  # PCManFM(-Qt), caja-actions
+install -m 644 "$TMP/nautilus.py" "$DATA/nautilus-python/extensions/linux_speed_rename.py"          # Nautilus (needs python3-nautilus)
+install -m 644 "$TMP/caja.py" "$DATA/caja-python/extensions/linux_speed_rename.py"                  # Caja (needs python3-caja)
+rm -rf "$TMP"
+if command -v thunar >/dev/null 2>&1; then                                                           # Thunar (Xfce)
+    "$LAUNCHER" --add-thunar-action
+fi
+
 echo "Installed. In Nemo: right-click → \"Linux Speed Rename …\" or press F2 with several files selected."
-echo "If the menu entry is missing, restart Nemo once: nemo -q"
+echo "Other file managers (Nautilus, Dolphin, Thunar, Caja, PCManFM) get a right-click entry \"Linux Speed Rename …\"."
+echo "If a menu entry is missing, restart the file manager once (e.g. nemo -q, nautilus -q, thunar -q)."

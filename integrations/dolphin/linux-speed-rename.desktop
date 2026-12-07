@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/all;
+Actions=linuxSpeedRename;
+X-KDE-Priority=TopLevel
+X-KDE-MinNumberOfUrls=1
+
+[Desktop Action linuxSpeedRename]
+Name=Linux Speed Rename …
+Icon=edit-find-replace
+Exec=@LAUNCHER@ %F

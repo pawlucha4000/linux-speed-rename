@@ -3,8 +3,8 @@
 """Programm-Angaben an einer Stelle / programme metadata in one place."""
 
 APP_NAME = "Linux Speed Rename"
-__version__ = "1.0.0"
-RELEASE_DATE = "2026-11-21"
+__version__ = "1.1.0"
+RELEASE_DATE = "2026-12-08"
 AUTHOR = "Paul Bittner"
 COPYRIGHT_YEAR = "2026"
 LICENSE_ID = "GPL-3.0-or-later"

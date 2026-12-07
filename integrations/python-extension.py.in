@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Paul Bittner
+"""Linux Speed Rename – right-click entry for @FM@ (needs the package @PYPKG@).
+
+Generated from integrations/python-extension.py.in by install.sh / tools/build-deb.sh.
+"""
+
+import os
+import shutil
+import subprocess
+from urllib.parse import unquote, urlparse
+
+import gi
+
+for _version in @VERSIONS@:
+    try:
+        gi.require_version("@FM@", _version)
+        break
+    except ValueError:
+        continue
+
+from gi.repository import GObject, @FM@  # noqa: E402
+
+LAUNCHER = "@LAUNCHER@"
+
+
+def _command():
+    if os.path.isfile(LAUNCHER) and os.access(LAUNCHER, os.X_OK):
+        return LAUNCHER
+    return shutil.which("linux-speed-rename") or LAUNCHER
+
+
+def _path(file_info):
+    uri = file_info.get_uri()
+    if uri.startswith("file://"):
+        return unquote(urlparse(uri).path)
+    return None
+
+
+class LinuxSpeedRenameMenu(GObject.GObject, @FM@.MenuProvider):
+    def _items(self, files):
+        paths = [p for p in (_path(f) for f in files or []) if p]
+        if not paths:
+            return []
+        item = @FM@.MenuItem(name="LinuxSpeedRename::rename", label="Linux Speed Rename …",
+                              tip="Rename the selected files", icon="edit-find-replace")
+        item.connect("activate", lambda *_a: subprocess.Popen([_command(), *paths], start_new_session=True))
+        return [item]
+
+    # Nautilus 4: get_file_items(files); Nautilus 3 and Caja: get_file_items(window, files)
+    def get_file_items(self, *args):
+        return self._items(args[-1])
+
+    def get_background_items(self, *args):
+        return []

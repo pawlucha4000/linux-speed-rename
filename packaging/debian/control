@@ -4,7 +4,7 @@ Architecture: all
 Maintainer: Paul Bittner <pawlucha4000@users.noreply.github.com>
 Installed-Size: @SIZE@
 Depends: python3 (>= 3.8), python3-gi, gir1.2-gtk-3.0
-Suggests: nemo
+Suggests: nemo | nautilus | dolphin | thunar | caja | pcmanfm-qt, python3-nautilus, python3-caja
 Section: utils
 Priority: optional
 Homepage: https://github.com/pawlucha4000/linux-speed-rename
@@ -21,4 +21,6 @@ Description: clear, intuitive bulk renaming of a few or a great many files
  and complete settings can be saved and reloaded with F2.
  .
  The package makes the tool Nemo's bulk-rename tool (F2 with several files
- selected) and adds a right-click entry in Nemo.
+ selected) and adds a right-click entry in Nemo, Dolphin, PCManFM-Qt and,
+ with python3-nautilus or python3-caja, in Nautilus and Caja. Thunar users
+ run "linux-speed-rename --add-thunar-action" once.
