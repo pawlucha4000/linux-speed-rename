@@ -10,6 +10,7 @@ Version 1.0.0 of 2026-11-21 · Programming: Paul Bittner · Licence: GNU GPL v3 
 ## How to use
 
 When installed, start the file manager Nemo, mark the files you want to rename and press **F2**.
+
 Within other file managers mark the files you want to rename and start renaming files through the **right-click entry "Linux Speed Rename..."**
 
 ![Linux Speed Rename with a sample mask](docs/screenshot-en.png)
