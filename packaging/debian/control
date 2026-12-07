@@ -1,0 +1,24 @@
+Package: linux-speed-rename
+Version: @VERSION@
+Architecture: all
+Maintainer: Paul Bittner <pawlucha4000@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: python3 (>= 3.8), python3-gi, gir1.2-gtk-3.0
+Suggests: nemo
+Section: utils
+Priority: optional
+Homepage: https://github.com/pawlucha4000/linux-speed-rename
+Description: clear, intuitive bulk renaming of a few or a great many files
+ Linux Speed Rename is a clear, intuitive tool for renaming a handful or a
+ great many files that blends seamlessly into the Linux desktop. It is
+ designed as a user-friendly integration for the Linux file manager Nemo.
+ .
+ The new name is built from building blocks like [N] (old name), [C]
+ (counter), [YMD] (date) or [N2-5] (part of the old name), inspired by the
+ multi-rename tool of Total Commander. A live preview shows every new name
+ and marks conflicts before anything is renamed; the last renaming can be
+ undone. Search & replace supports regular expressions with $1, $2 ...,
+ and complete settings can be saved and reloaded with F2.
+ .
+ The package makes the tool Nemo's bulk-rename tool (F2 with several files
+ selected) and adds a right-click entry in Nemo.

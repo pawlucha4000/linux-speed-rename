@@ -1,0 +1,8 @@
+# Installed by the linux-speed-rename package.
+# Makes Linux Speed Rename Nemo's default bulk-rename tool (F2 with several files selected).
+# The file name starts with "zz-" so it is applied after other overrides such as
+# Linux Mint's mint-artwork.gschema.override (overrides are applied in name order).
+# Users who have set their own value keep it; "gsettings reset org.nemo.preferences
+# bulk-rename-tool" returns to this default.
+[org.nemo.preferences]
+bulk-rename-tool=b'linux-speed-rename'

@@ -91,10 +91,26 @@ Tipp: Beobachte beim Tippen die **Vorschau** – sie zeigt das Ergebnis sofort. 
 
 ## Installation
 
+### Variante 1: Debian-Paket (Linux Mint, Ubuntu, Debian)
+
+Lade `linux-speed-rename_<version>_all.deb` von der [Releases-Seite](https://github.com/pawlucha4000/linux-speed-rename/releases) herunter und installiere es – per Doppelklick oder im Terminal:
+
+```sh
+sudo apt install ./linux-speed-rename_1.0.0_all.deb
+```
+
+Das Paket installiert das Tool für alle Benutzer und **bindet es automatisch in Nemo ein**: F2 bei mehreren markierten Dateien öffnet Linux Speed Rename, und im Rechtsklick-Menü erscheint „Linux Speed Rename …“. Falls der Rechtsklick-Eintrag nicht sofort erscheint: Nemo einmal neu starten mit `nemo -q`.
+
+F2 folgt dem Paket nur, solange du nicht selbst ein anderes Tool eingestellt hast. Öffnet F2 noch dein bisheriges Tool, hilft `gsettings reset org.nemo.preferences bulk-rename-tool`.
+
+Deinstallieren mit `sudo apt remove linux-speed-rename` – Nemo verwendet dann wieder seinen bisherigen Standard (unter Linux Mint: Bulky).
+
+### Variante 2: Installationsskript (ohne Root-Rechte)
+
 Benötigt Python 3 und GTK 3 (auf Linux Mint vorinstalliert, sonst `sudo apt install python3-gi gir1.2-gtk-3.0`).
 
 ```sh
-git clone <repo-url> linux-speed-rename
+git clone https://github.com/pawlucha4000/linux-speed-rename.git
 cd linux-speed-rename
 ./install.sh
 ```
@@ -160,6 +176,7 @@ Die Umbenenn-Logik steckt ohne GUI in `linux_speed_rename/engine.py`, das Fenste
 ```sh
 python3 -m unittest discover -s tests -v
 tools/update-translations.sh   # nach Textänderungen im Code
+tools/build-deb.sh             # baut dist/linux-speed-rename_<version>_all.deb
 ```
 
 Ideen und Fehlerberichte sind willkommen.

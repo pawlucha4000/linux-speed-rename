@@ -8,4 +8,4 @@ RELEASE_DATE = "2026-11-21"
 AUTHOR = "Paul Bittner"
 COPYRIGHT_YEAR = "2026"
 LICENSE_ID = "GPL-3.0-or-later"
-WEBSITE = ""  # wird nach der Veröffentlichung gesetzt / set once published
+WEBSITE = "https://github.com/pawlucha4000/linux-speed-rename"
