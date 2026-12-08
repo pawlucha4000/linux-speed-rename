@@ -11,7 +11,7 @@ Version 1.0.0 vom 2026-11-21 · Programmierung: Paul Bittner · Lizenz: GNU GPL 
 
 Nach der Installation den Dateimanager Nemo öffnen, die Dateien markieren, die umbenannt werden sollen, und **F2** drücken.
 
-Bei anderen Dateimanagern, die Dateien markieren, die umbenannt werden sollen, und das Tool über den Eintrag "Linux Speed Rename..." im Kontextmenü starten.
+Bei anderen Dateimanagern, die Dateien markieren, die umbenannt werden sollen, und das Tool über den Eintrag **"Linux Speed Rename..." im Kontextmenü** starten.
 
 ![Linux Speed Rename mit einer Beispielmaske](docs/screenshot.png)
 
